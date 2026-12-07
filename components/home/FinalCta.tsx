@@ -9,8 +9,8 @@
    been sold something by a wellness practice and is wary; pressure tactics
    here would cost more than they earn.
 
-   The hours come from the real Places API pull in content.ts, which is worth
-   showing at the point of decision — "open until 9pm" answers the unspoken
+   The hours come from HOURS in content.ts (Jason's own, 2026-12-05), worth
+   showing at the point of decision — "open until 8pm" answers the unspoken
    objection of someone reading this at the end of a workday.
 
    MOTION: magnetic primary button (capped at 6px so the target never runs
