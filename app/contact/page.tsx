@@ -38,7 +38,7 @@ export default function ContactPage() {
         facts={[
           { k: 'Phone', v: NAP.phone },
           { k: 'Address', v: '1910 Huntington Dr' },
-          { k: 'Open until', v: '9 PM most evenings' },
+          { k: 'Open until', v: '8 PM, 7 days a week' },
           { k: 'Also', v: 'Online, anywhere' },
         ]}
         lede={

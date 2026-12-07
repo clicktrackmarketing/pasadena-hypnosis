@@ -123,15 +123,14 @@ export const NAP = {
   mapEmbed: 'https://maps.google.com/maps?q=1910+Huntington+Dr,+South+Pasadena,+CA+91030&z=15&output=embed',
 } as const;
 
-/** Complete 7-day hours, Google Places API pull 2026-09-03, re-checked against
-    the live Google Business Profile 2026-10-20 (unchanged). Twelve-hour clock
-    on the client's instruction ("Get rid of all military time on the
-    website"); the 24-hour form survives only inside the JSON-LD, where
-    schema.org requires it and nobody reads it. */
+/** Hours set by Jason 2026-12-05 (via Daniel, #pasadena-hypnosis-internal):
+    8 AM to 8 PM, 7 days a week, to match on Google, Yelp, MapQuest and Bing.
+    Replaces the 2026-09-03 Places pull (Mon-Fri and Sun 10-9, Sat 10:30-9).
+    Twelve-hour clock on the client's instruction ("Get rid of all military
+    time on the website"); the 24-hour form survives only inside the JSON-LD,
+    where schema.org requires it and nobody reads it. */
 export const HOURS = [
-  { days: 'Monday - Friday', time: '10:00 AM - 9:00 PM' },
-  { days: 'Saturday', time: '10:30 AM - 9:00 PM' },
-  { days: 'Sunday', time: '10:00 AM - 9:00 PM' },
+  { days: 'Monday - Sunday', time: '8:00 AM - 8:00 PM' },
 ];
 
 /** Google Business Profile, re-checked 2026-10-20: 5.0 from 13 reviews (was
@@ -945,15 +944,9 @@ export function buildJsonLd() {
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sunday'],
-            opens: '10:00',
-            closes: '21:00',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Saturday'],
-            opens: '10:30',
-            closes: '21:00',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '08:00',
+            closes: '20:00',
           },
         ],
         founder: {

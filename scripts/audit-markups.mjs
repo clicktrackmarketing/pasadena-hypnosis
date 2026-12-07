@@ -147,7 +147,7 @@ const PER_COMMENT = [
   [27, '/', ['Reviewer names are greyed out'], ['Screenshots of the practice’s own Google reviews.']],
   [28, '/', ['or by video statewide'], []], // home AreasStrip cut 2026-10-20
   [29, '/', ['In the room in South Pasadena'], []],
-  [30, '/', ['21:00'], ['10:00 AM - 9:00 PM']],
+  [30, '/', ['20:00'], ['8:00 AM - 8:00 PM']],
   [31, '/', [], ['Also reviewed on', 'html:yelp.com/biz/pasadena-hypnosis-pasadena']],
   [32, '/', ['complementary'], [D]],
   [33, '/services', ['diagnosed depression', 'disabling anxiety', 'online statewide'], ['chronic and acute pain, IBS and fibromyalgia']],
