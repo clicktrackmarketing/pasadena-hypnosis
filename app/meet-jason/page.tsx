@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '../../components/seo';
 import Link from 'next/link';
-import { PRACTITIONER, CREDENTIALS, NAP, ORG_ID, PERSON_ID, SERVICES } from '../../components/content';
+import { PRACTITIONER, CREDENTIALS, credentialJsonLd, NAP, ORG_ID, PERSON_ID, SERVICES } from '../../components/content';
 import { PORTRAIT, PORTRAIT_ALT } from '../../components/assets';
 import { BAMBOO_WALKWAY } from '../../components/unsplash';
 import { ArrowRightIcon, PhoneIcon } from '../../components/Icons';
@@ -78,14 +78,7 @@ const personJsonLd = {
   jobTitle: PRACTITIONER.role,
   description: PRACTITIONER.bio,
   alumniOf: { '@type': 'EducationalOrganization', name: 'Hypnosis Motivation Institute', url: 'https://hypnosis.edu' },
-  hasCredential: CREDENTIALS.map((c) => ({
-    '@type': 'EducationalOccupationalCredential',
-    name: c.award,
-    credentialCategory: c.featured ? 'diploma' : 'certificate',
-    dateCreated: c.date,
-    recognizedBy: { '@type': 'Organization', name: c.issuer },
-    ...(c.ref ? { identifier: c.ref } : {}),
-  })),
+  hasCredential: CREDENTIALS.map(credentialJsonLd),
 };
 
 export default function MeetJasonPage() {

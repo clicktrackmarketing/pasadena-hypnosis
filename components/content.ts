@@ -320,13 +320,16 @@ export const PRACTITIONER = {
  * replaces it. The image stays in assets.ts; if he sends a current union
  * card, add an entry back here with its own dates.
  */
+// Keep the document's calendar day independent of the visitor's time zone.
+const credentialDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 export const CREDENTIALS = [
   {
     img: 'DIPLOMA_HMI',
     award: 'Diploma in Clinical Hypnotherapy, with Honors',
     issuer: 'Hypnosis Motivation Institute',
     issuerNote: 'Nationally accredited college of hypnotherapy',
-    date: 'October 8, 2016',
+    dateISO: '2016-10-08',
+    category: 'diploma',
     /* Only for a document with no issue date, just an expiry printed on it. */
     validTo: null as string | null,
     ref: null as string | null,
@@ -340,7 +343,8 @@ export const CREDENTIALS = [
     award: 'Diploma in Clinical Hypnotherapy',
     issuer: 'Hypnosis Motivation Institute',
     issuerNote: 'Nationally accredited college of hypnotherapy',
-    date: 'September 17, 2016',
+    dateISO: '2016-09-17',
+    category: 'diploma',
     ref: null,
     /* Transcribed from the body of the diploma itself (markup #82). */
     note: 'Awarded on completion of one year of nationally accredited education and supervised residency.',
@@ -352,7 +356,8 @@ export const CREDENTIALS = [
     award: 'Certified Specialist — Hypnosis and Pain Management',
     issuer: 'American Hypnosis Association',
     issuerNote: null,
-    date: 'March 8, 2016',
+    dateISO: '2016-03-08',
+    category: 'certificate',
     note: null,
     ref: '140250',
     featured: false,
@@ -363,7 +368,8 @@ export const CREDENTIALS = [
     award: 'Certified Specialist — Hypnosis and Smoking Cessation',
     issuer: 'American Hypnosis Association',
     issuerNote: null,
-    date: 'April 21, 2016',
+    dateISO: '2016-04-21',
+    category: 'certificate',
     note: null,
     ref: '140251',
     featured: false,
@@ -374,7 +380,8 @@ export const CREDENTIALS = [
     award: 'Certified Specialist — Hypnosis and ADD-ADHD',
     issuer: 'American Hypnosis Association',
     issuerNote: null,
-    date: 'April 14, 2016',
+    dateISO: '2016-04-14',
+    category: 'certificate',
     note: null,
     ref: '140534',
     featured: false,
@@ -385,13 +392,28 @@ export const CREDENTIALS = [
     award: 'Certified Specialist — Hypnosis and Sports Performance',
     issuer: 'American Hypnosis Association',
     issuerNote: null,
-    date: 'April 19, 2016',
+    dateISO: '2016-04-19',
+    category: 'certificate',
     note: null,
     ref: '140533',
     featured: false,
     alt: 'American Hypnosis Association certificate naming Jason A. Meissner a Certified Specialist in Hypnosis and Sports Performance, dated April 19 2016, certificate number 140533.',
   },
-];
+].map((c) => ({
+  ...c,
+  date: c.dateISO ? credentialDate.format(new Date(c.dateISO)) : '',
+}));
+
+export function credentialJsonLd(c: (typeof CREDENTIALS)[number]) {
+  return {
+    '@type': 'EducationalOccupationalCredential',
+    name: c.award,
+    credentialCategory: c.category,
+    ...(c.dateISO ? { dateCreated: c.dateISO } : {}),
+    recognizedBy: { '@type': 'Organization', name: c.issuer },
+    ...(c.ref ? { identifier: c.ref } : {}),
+  };
+}
 
 /**
  * Six real 5-star Google reviews, shown as the screenshots they are.
@@ -973,17 +995,7 @@ export function buildJsonLd() {
              every node here has its document visible on the page. Schema that
              describes a certificate the visitor cannot see is the exact
              phantom-markup pattern this build exists to avoid. */
-          hasCredential: CREDENTIALS.map(function (c) {
-            const node: Record<string, unknown> = {
-              '@type': 'EducationalOccupationalCredential',
-              name: c.award,
-              credentialCategory: c.featured ? 'diploma' : 'certificate',
-              ...(c.date ? { dateCreated: c.date } : {}),
-              recognizedBy: { '@type': 'Organization', name: c.issuer },
-            };
-            if (c.ref !== null) node.identifier = c.ref;
-            return node;
-          }),
+          hasCredential: CREDENTIALS.map(credentialJsonLd),
         },
         /* No aggregateRating (launch audit 2026-10-20). A hand-typed rating
            on the business's own entity is self-serving review markup, which
