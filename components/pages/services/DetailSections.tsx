@@ -601,7 +601,7 @@ export const OfficeSetting = () => {
               <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-white text-[#46699F]">
                 <ClockIcon className="h-[18px] w-[18px]" />
               </span>
-              <span className="text-[15.5px] text-[#2E2F3D]">Open late, most evenings until 9 PM</span>
+              <span className="text-[15.5px] text-[#2E2F3D]">Open 7 days a week, 8 AM to 8 PM</span>
             </SlideItem>
             <SlideItem as="li" from="right" className="flex items-center gap-4 py-4">
               <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-white text-[#46699F]">
