@@ -33,7 +33,9 @@ export const BookingCalendarBand = ({ slug }: { slug: string }) => {
   const service = SERVICES.find((s) => s.slug === slug);
   if (!wixSlug || !service) return null;
   const booksGeneral = wixSlug === 'hypnotherapy-sessions' && slug !== 'hypnotherapy-sessions';
-  const heading = slug === 'discovery-call' ? 'Book your free discovery call' : `Book ${booksGeneral ? 'a hypnotherapy session' : service.name}`;
+  const heading = slug === 'smoking-cessation'
+    ? 'Book a Smoking Cessation Appointment'
+    : slug === 'discovery-call' ? 'Book your free discovery call' : `Book ${booksGeneral ? 'a hypnotherapy session' : service.name}`;
 
   return (
     <section id="book" className="scroll-mt-24 bg-white py-16 sm:py-24">

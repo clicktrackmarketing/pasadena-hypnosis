@@ -16,11 +16,8 @@ import { AreaServices, VisitBand, AlsoServing } from '../../../components/pages/
 
 /*
  * Programmatic template. The Call 2 brief confirms these 5 cities as real
- * targets (§3) but gives none of them bespoke long-form copy, matching
- * `deriveContentBrief`'s own treatment of this route. Everything rendered here
- * is assembled from shared, real facts — NAP, hours, the actual service
- * catalogue, the practitioner record — rather than per-city copy invented to
- * fill a template.
+ * targets (§3). Glendale and Pasadena have distinct introductions. All
+ * cities share one South Pasadena office, practitioner and service catalog.
  *
  * REDESIGNED 2026-09-28. The hero's particle figure is a terrain — the San
  * Gabriel foothills that sit behind every one of the five cities — over the
@@ -30,6 +27,41 @@ import { AreaServices, VisitBand, AlsoServing } from '../../../components/pages/
  * practice's own office in its hero, because the office genuinely is there.
  */
 type Params = { slug: string };
+
+const localCopy: Partial<Record<string, {
+  description: string;
+  heading: string;
+  intro: React.ReactNode;
+  online: { k: string; v: string };
+  cta: string;
+  body: React.ReactNode;
+}>> = {
+  glendale: {
+    description: 'Explore hypnotherapy for Glendale residents with Jason Meissner. Meet online or visit his South Pasadena office. Free discovery call available.',
+    heading: 'Hypnotherapy for Glendale, CA Residents',
+    intro: <>
+      If you live in Glendale and are looking for a hypnotherapist, <Link className="underline" href="/meet-jason">Jason Meissner</Link> offers{' '}
+      <Link className="underline" href="/services/online-hypnotherapy">online appointments</Link> and{' '}
+      <Link className="underline" href="/services/hypnotherapy-sessions">in-person sessions</Link> at his South Pasadena office.
+      Start with a free discovery call to discuss your goals and decide which appointment format would suit you.
+    </>,
+    online: { k: 'Online sessions', v: 'Available by video' },
+    cta: 'Discuss Your Hypnotherapy Options With Jason',
+    body: <>Speak directly with Jason about arranging an online appointment from Glendale or visiting his <Link className="underline" href="/contact">South Pasadena office</Link>. Your discovery call is free.</>,
+  },
+  pasadena: {
+    description: 'Looking for hypnotherapy near Pasadena? Meet Jason Meissner at his South Pasadena office or online. Learn what to expect and book a free call.',
+    heading: 'Hypnotherapy for Pasadena Residents',
+    intro: <>
+      Pasadena Hypnosis welcomes Pasadena residents at its office at {NAP.street} in South Pasadena.{' '}
+      <Link className="underline" href="/meet-jason">Jason Meissner, Certified Clinical Hypnotherapist</Link>, personally conducts each appointment.
+      If you are considering <Link className="underline" href="/services/hypnotherapy-sessions">your first hypnotherapy session</Link>, you can begin with a free discovery call to discuss your goals and questions.
+    </>,
+    online: { k: 'Online appointments', v: 'Available' },
+    cta: 'Discuss Your First Hypnotherapy Appointment',
+    body: <>Have questions about <Link className="underline" href="/services/online-hypnotherapy">online appointments</Link>, <Link className="underline" href="/pricing">session fees</Link> or visiting the <Link className="underline" href="/contact">South Pasadena office</Link>? Speak directly with Jason during a free discovery call.</>,
+  },
+};
 
 export function generateStaticParams(): Params[] {
   return SERVICE_AREAS.map((a) => ({ slug: areaSlug(a) }));
@@ -41,8 +73,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!area) return {};
   const city = areaCity(area);
   return pageMeta({
-    title: `Hypnotherapy in ${city}, CA`,
-    description: `Certified hypnotherapy for ${city}, CA clients: in person at ${NAP.street} in ${NAP.city}, or online. Stress, anxiety, depression, pain, smoking and grief.`,
+    title: localCopy[slug] ? `Hypnotherapy for ${city}, CA` : `Hypnotherapy in ${city}, CA`,
+    description: localCopy[slug]?.description ?? `Certified hypnotherapy for ${city}, CA clients: in person at ${NAP.street} in ${NAP.city}, or online. Stress, anxiety, depression, pain, smoking and grief.`,
     path: `/service-areas/${slug}`,
   });
 }
@@ -55,6 +87,7 @@ export default async function ServiceAreaDetailPage({ params }: { params: Promis
   /* The one city that gets the practice's own photograph rather than a stock
      landmark, because the office genuinely is in this one. */
   const isHome = slug === 'south-pasadena';
+  const copy = localCopy[slug];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -80,7 +113,7 @@ export default async function ServiceAreaDetailPage({ params }: { params: Promis
 
       <PageHero
         eyebrow="Service area"
-        title={`Hypnotherapy in ${city}, CA`}
+        title={copy?.heading ?? `Hypnotherapy in ${city}, CA`}
         image={isHome ? { src: OFFICE_INTERIOR, alt: OFFICE_INTERIOR_ALT, credit: 'Pasadena Hypnosis' } : FOOTHILL_RANGE}
         media={
           isHome
@@ -97,16 +130,18 @@ export default async function ServiceAreaDetailPage({ params }: { params: Promis
         intro="blur"
         breadcrumb={{ label: 'All service areas', href: '/service-areas' }}
         facts={[
-          { k: 'Office', v: 'South Pasadena' },
+          { k: 'Office', v: copy ? 'South Pasadena, CA' : 'South Pasadena' },
           { k: 'Standard session', v: '$200' },
-          { k: 'Also available', v: 'Online, anywhere' },
-          { k: 'First call', v: 'Free' },
+          copy?.online ?? { k: 'Also available', v: 'Online, anywhere' },
+          { k: copy ? 'Discovery call' : 'First call', v: 'Free' },
         ]}
         lede={
           <p id="answer-first" className="border-l-2 border-[#A9C4EE]/45 pl-5">
-            Pasadena Hypnosis serves {city} clients in person at {NAP.street} in {NAP.city}, and by video anywhere.
-            The same work either way, led by Jason Meissner, a Hypnosis Motivation Institute graduate with 10 years
-            in practice.
+            {copy?.intro ?? <>
+              Pasadena Hypnosis serves {city} clients in person at {NAP.street} in {NAP.city}, and by video anywhere.
+              The same work either way, led by Jason Meissner, a Hypnosis Motivation Institute graduate with 10 years
+              in practice.
+            </>}
           </p>
         }
       >
@@ -129,8 +164,8 @@ export default async function ServiceAreaDetailPage({ params }: { params: Promis
       <AlsoServing slug={slug} />
 
       <CtaBand
-        title={`Talk it through from ${city}`}
-        body="A free discovery call first. Let us know how we can help."
+        title={copy?.cta ?? `Talk it through from ${city}`}
+        body={copy?.body ?? 'A free discovery call first. Let us know how we can help.'}
       />
     </div>
   );

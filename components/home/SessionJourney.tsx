@@ -15,8 +15,7 @@
    The figure is driven by this section's own scroll progress, not by a
    timer: the visitor is the one moving through the process, so the visitor
    moves the figure. It has no captions and claims nothing; the words beside
-   it are STEPS from content.ts, verbatim (rewritten per markup #21-#24: no
-   price in step two, no session count in step three).
+   it are specific to the homepage. Other pages keep their shared steps.
 
    LAYOUT: desktop is two columns with the canvas column sticky. On phones the
    canvas itself is sticky under the header and the step cards (dark glass)
@@ -29,7 +28,6 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { STEPS } from '../content';
 import { serviceImage, OUT_WALK } from '../unsplash';
 import { ArrowRightIcon } from '../Icons';
 import { SectionHeading } from '../SectionHeading';
@@ -45,6 +43,12 @@ import {
 } from '../Motion';
 import { useMotionValueEvent, useMotionTemplate } from 'motion/react';
 import { useRef } from 'react';
+
+const STEPS = [
+  { n: '01', title: 'Start With a Free Discovery Call', body: 'Speak with me directly about your goals, ask questions about hypnosis and decide whether you would like to arrange a session.' },
+  { n: '02', title: 'Your First Hypnotherapy Session', body: <>Meet with me at my South Pasadena office or online. We’ll discuss what you would like to focus on and <Link className="underline" href="/services/hypnotherapy-sessions">what to expect during your appointment</Link>.</> },
+  { n: '03', title: 'Discuss Your Next Steps', body: 'We’ll talk about your experience and whether further appointments would be useful. The number of sessions depends on your goals and individual circumstances.' },
+];
 
 const STEP_IMAGES = [serviceImage('discovery-call'), serviceImage('hypnotherapy-sessions'), OUT_WALK];
 const SEQUENCE = ['brain', 'rings', 'spiral', 'orb'] as const;
@@ -110,7 +114,7 @@ export const SessionJourney = () => {
                   tone="light"
                   size="lg"
                   eyebrow="The process"
-                  title="How it works"
+                  title="What to Expect From Hypnotherapy"
                   lede={<p>Three stages, and the first one costs nothing.</p>}
                 />
               </div>

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChevronDownIcon } from './Icons';
 
-type Faq = { q: string; a: string };
+type Faq = { q: string; a: React.ReactNode };
 
 type Props = {
   items: Faq[];

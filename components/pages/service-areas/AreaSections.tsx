@@ -37,24 +37,46 @@ import { areaSlug, imageRatio } from './areas';
 
 /* ----------------------------------------------------------- Services -- */
 
+const glendaleSummaries: Record<string, string> = {
+  'depression-bipolar-support': 'Learn about Jason’s approach to hypnotherapy support alongside existing professional care.',
+  'stress-and-anxiety': 'Explore hypnotherapy sessions focused on relaxation, everyday stress and the situations you find challenging.',
+  'smoking-cessation': 'Compare one-session and two-session options for people who have decided to quit smoking.',
+  'chronic-pain': 'Discuss Jason’s approach to hypnosis support alongside your existing medical care.',
+  ibs: 'Learn what a hypnotherapy appointment involves and discuss whether Jason’s approach is appropriate for your circumstances.',
+  'grief-and-loss': 'Explore individual appointments focused on your experience of grief and the changes you are navigating.',
+};
+
 export const AreaServices = ({ slug, city }: { slug: string; city: string }) => {
   const img = areaImage(slug);
   const ratio = imageRatio(img.src);
   const portrait = ratio < 1;
-  const featured = SERVICES.slice(0, 6);
+  const glendale = slug === 'glendale';
+  const pasadena = slug === 'pasadena';
+  const featured = SERVICES.slice(0, 6).map((s) => {
+    if (glendale) return { ...s, summary: glendaleSummaries[s.slug] ?? s.summary };
+    if (pasadena && s.slug === 'smoking-cessation') return { ...s, name: 'Quit Smoking Hypnosis', summary: glendaleSummaries[s.slug] };
+    if (pasadena && s.slug === 'stress-and-anxiety') return { ...s, name: 'Hypnotherapy for Stress and Anxiety' };
+    return s;
+  });
 
   const heading = (
     <>
       <Reveal>
         <p className="mb-4 inline-flex items-center gap-3 font-body text-xs font-semibold uppercase tracking-[0.2em] text-[#46699F] sm:text-[13px]">
           <span className="inline-block h-px w-8 bg-[#46699F]/60" aria-hidden="true" />
-          What {city} clients book
+          {glendale ? 'Services available to Glendale residents' : pasadena ? 'Explore your appointment options' : `What ${city} clients book`}
         </p>
       </Reveal>
       <SplitHeading
-        text="The work this practice is known for"
+        text={glendale ? 'Hypnotherapy Services for Glendale Residents' : pasadena ? 'What Can You Discuss With a Hypnotherapist?' : 'The work this practice is known for'}
         className="max-w-[16ch] font-heading text-[2.2rem] sm:text-[2.9rem] lg:text-[3.3rem] leading-[1.08] tracking-[-0.018em] text-[#2E2F3D]"
       />
+      {pasadena && (
+        <p className="mt-5 max-w-[60ch] text-[#4B5468]">
+          Your first conversation with Jason is an opportunity to explain what you would like to work on and ask questions about hypnosis.
+          Explore the services below to learn about the different appointment options and how Jason approaches each area.
+        </p>
+      )}
     </>
   );
 
@@ -98,7 +120,7 @@ export const AreaServices = ({ slug, city }: { slug: string; city: string }) => 
             href="/services"
             className="group ph-tap mt-10 inline-flex items-center gap-2.5 rounded-[14px] border border-[#2E2F3D]/20 bg-white px-6 py-3.5 text-[15px] font-semibold text-[#2E2F3D] transition-colors duration-300 hover:border-[#2E2F3D] hover:bg-[#2E2F3D] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#454659] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E6EFFF]"
           >
-            <RollText>All services</RollText>
+            <RollText>{glendale ? 'Explore All Hypnotherapy Services' : 'All services'}</RollText>
             <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </Reveal>
@@ -135,10 +157,22 @@ export const VisitBand = ({ city }: { city: string }) => (
 
         <div className="lg:col-span-7">
           <SplitHeading
-            text={`Where ${city} clients come`}
+            text={city === 'Glendale' ? 'Online Appointments or a Visit to South Pasadena' : city === 'Pasadena' ? 'Visiting Our South Pasadena Hypnotherapy Office' : `Where ${city} clients come`}
             className="max-w-[16ch] font-heading text-[2.2rem] sm:text-[2.9rem] lg:text-[3.3rem] leading-[1.08] tracking-[-0.018em] text-white"
           />
 
+          {city === 'Glendale' && (
+            <p className="mt-5 max-w-[58ch] text-[#D9E1F0]">
+              You can arrange an online appointment from a quiet, private space in Glendale. If you prefer to meet in person,
+              Jason’s office is located at {NAP.street} in South Pasadena. Contact Jason before booking if you have questions about the appointment format.
+            </p>
+          )}
+          {city === 'Pasadena' && (
+            <p className="mt-5 max-w-[58ch] text-[#D9E1F0]">
+              Your in-person appointment takes place at Jason’s office in South Pasadena. Use the directions link to locate {NAP.street} before your visit.
+              If you have questions about finding the office or preparing for your first session, contact Jason directly.
+            </p>
+          )}
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
             <Reveal delay={0.1}>
               <p className="mb-3 inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#A9C4EE]">
@@ -156,7 +190,7 @@ export const VisitBand = ({ city }: { city: string }) => (
                 rel="noopener noreferrer"
                 className="group mt-6 inline-flex items-center gap-2.5 rounded-[14px] bg-white px-5 py-3 text-[14.5px] font-semibold text-[#2E2F3D] transition-colors duration-300 hover:bg-[#E6EFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9C4EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2E2F3D]"
               >
-                <RollText>Get directions</RollText>
+                <RollText>{city === 'Glendale' ? 'Directions to South Pasadena' : city === 'Pasadena' ? 'Directions to Pasadena Hypnosis' : 'Get directions'}</RollText>
                 <span className="sr-only"> (opens in a new tab)</span>
                 <ArrowRightIcon className="h-3.5 w-3.5 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
               </a>

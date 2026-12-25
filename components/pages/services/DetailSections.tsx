@@ -57,7 +57,7 @@ const bySlug = (slug: string): Service | undefined => SERVICES.find((s) => s.slu
 
 /* ---------------------------------------------------------- AnswerZoom -- */
 
-export const AnswerZoom = ({ slug }: { slug: string }) => {
+export const AnswerZoom = ({ slug, answer }: { slug: string; answer: string }) => {
   const reduce = useReducedMotion();
   const service = bySlug(slug);
   if (!service) return null;
@@ -109,7 +109,7 @@ export const AnswerZoom = ({ slug }: { slug: string }) => {
               transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT_SOFT }}
               className="max-w-[42ch] font-heading text-[1.28rem] leading-[1.48] tracking-[-0.005em] text-white sm:text-[1.75rem] lg:text-[2.05rem]"
             >
-              {service.answer}
+              {answer}
             </motion.p>
           </div>
         </div>
@@ -154,6 +154,13 @@ export const ServiceStory = ({ slug }: { slug: string }) => {
               {service.detail.paras.map((p) => (
                 <p key={p}>{p}</p>
               ))}
+              {slug === 'smoking-cessation' && (
+                <p>
+                  Jason Meissner is a Certified Clinical Hypnotherapist and a graduate of the Hypnosis Motivation Institute.
+                  He also holds a specialist certification in hypnosis and smoking cessation from the American Hypnosis Association.
+                  Review his <Link className="underline" href="/meet-jason">training and credentials</Link> before arranging an appointment.
+                </p>
+              )}
             </div>
           </Reveal>
           {service.detail.note ? (
@@ -362,7 +369,9 @@ export const QuitSmoking = () => {
             </Stagger>
             <Reveal delay={0.15}>
               <p className="mt-7 max-w-[56ch] text-[16px] leading-[1.72] text-[#D9E1F0]">{q.backup}</p>
-              <p className="mt-7 font-heading text-[1.35rem] text-[#A9C4EE]">{q.walkAway}</p>
+              <p className="mt-7 font-heading text-[1.35rem] text-[#A9C4EE]">
+                <Link className="underline" href="/pricing">Smoking cessation pricing</Link>
+              </p>
             </Reveal>
           </div>
         </div>
@@ -549,7 +558,7 @@ export const StepsPath = () => {
 
 /* ------------------------------------------------------- OfficeSetting -- */
 
-export const OfficeSetting = () => {
+export const OfficeSetting = ({ isSmoking }: { isSmoking: boolean }) => {
   const reduce = useReducedMotion();
   return (
     <section className="relative overflow-hidden bg-[#E9F3EF] py-16 sm:py-32">
@@ -577,11 +586,13 @@ export const OfficeSetting = () => {
         <div className="lg:col-span-7">
           <SectionHeading
             eyebrow="The setting"
-            title="In the office, or online from anywhere"
+            title={isSmoking ? 'Quit Smoking Hypnosis in South Pasadena or Online' : 'In the office, or online from anywhere'}
             size="lg"
             lede={
               /* Markup #97, the client's exact sentence ("DELETE AND INSERT"). */
-              <p>In person at 1910 Huntington Dr in South Pasadena, or by video anywhere.</p>
+              isSmoking ? (
+                <p>Appointments are available in person at {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}, or online. If you are unsure which appointment format to choose, speak with Jason during your free discovery call.</p>
+              ) : <p>In person at 1910 Huntington Dr in South Pasadena, or by video anywhere.</p>
             }
           />
 
@@ -648,7 +659,7 @@ export const RelatedRise = ({ slug }: { slug: string }) => {
         <div className="relative mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-28 lg:px-8">
           <div className="mb-12 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
             <SplitHeading
-              text="Other work Jason takes"
+              text={slug === 'smoking-cessation' ? 'Other Hypnotherapy Services' : 'Other work Jason takes'}
               className="font-heading text-[2.2rem] sm:text-[2.9rem] lg:text-[3.3rem] leading-[1.08] tracking-[-0.018em] text-white"
             />
             <Reveal dir="left" delay={0.2}>
@@ -676,7 +687,22 @@ export const RelatedRise = ({ slug }: { slug: string }) => {
 
 /* ------------------------------------------------------------- FaqEcho -- */
 
-export const FaqEcho = ({ scene, hover }: { scene: ShapeName; hover?: ShapeName }) => {
+const smokingFaqs = [
+  {
+    q: 'How much does quit smoking hypnosis cost?',
+    a: 'Pasadena Hypnosis offers a single-session option and a two-session package for smoking cessation. You can discuss the current fee, appointment format and included support during a free discovery call with Jason.',
+  },
+  {
+    q: 'Can hypnosis help me quit smoking?',
+    a: 'Jason offers hypnosis as support for people who have decided to quit smoking. Individual experiences vary, and a particular outcome cannot be guaranteed. During your discovery call, Jason can explain his approach and answer questions about what the sessions involve.',
+  },
+  {
+    q: 'Can I have a quit smoking hypnosis session online?',
+    a: 'Yes. Jason offers smoking cessation appointments online and in person at his South Pasadena office. If you choose an online appointment, arrange a quiet, private space where you can participate without interruption.',
+  },
+];
+
+export const FaqEcho = ({ scene, hover, isSmoking }: { scene: ShapeName; hover?: ShapeName; isSmoking: boolean }) => {
   const wide = useWide();
   return (
     /* overflow-x-clip, not overflow-hidden: `hidden` makes the section a
@@ -690,7 +716,7 @@ export const FaqEcho = ({ scene, hover }: { scene: ShapeName; hover?: ShapeName 
             </p>
           </Reveal>
           <SplitHeading
-            text="Common questions"
+            text={isSmoking ? 'Frequently Asked Questions About Quit Smoking Hypnosis' : 'Common questions'}
             className="font-heading text-[2.2rem] sm:text-[2.9rem] lg:text-[3.3rem] leading-[1.08] tracking-[-0.018em] text-[#2E2F3D]"
           />
           <Reveal delay={0.15}>
@@ -729,7 +755,7 @@ export const FaqEcho = ({ scene, hover }: { scene: ShapeName; hover?: ShapeName 
             the site, which is the opposite of helpful.
           */}
           <Reveal dir="left" distance={40}>
-            <FaqAccordion items={FAQS.slice(0, 3)} autoOpenOnScroll />
+            <FaqAccordion items={isSmoking ? smokingFaqs : FAQS.slice(0, 3)} autoOpenOnScroll />
           </Reveal>
         </div>
       </div>

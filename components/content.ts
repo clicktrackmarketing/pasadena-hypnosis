@@ -218,10 +218,10 @@ export const REAL_COPY = {
    * is it. The smoking-cessation page is built from these lines.
    */
   quitSmoking: {
-    kicker: 'My Method Turns Craving into a Victory Trigger',
-    headline: 'Mr. Butts Doesn’t Own You Anymore!',
-    body: 'You trained yourself to need cigarettes. Now you’ll feel powerful in those moments — because you conquered the beast most cannot.',
-    close: 'Ready? Let’s make you a non-smoker.',
+    kicker: 'What Happens During a Quit Smoking Hypnosis Session?',
+    headline: 'What would you like to do differently the next time you feel the urge to smoke?',
+    body: 'I’ll explain the hypnosis process and discuss the situations you associate with smoking. We can then explore how you would like to respond when those situations arise.',
+    close: 'Ready to Talk About Quitting Smoking?',
     money: 'Make It the Last Money You Spend on Cigarettes.',
     packages: ['Two-Session Package', 'One-Session Quit Day'],
     opener: [
@@ -234,7 +234,12 @@ export const REAL_COPY = {
     trigger: 'We turn your habit into a trigger for Peace, Confidence and Victory',
     craving:
       'You trained yourself to crave a cigarette. What if that same craving now brought you directly back to your healthiest, strongest, most powerful self? That’s what I do.',
-    method: ['Every time you see it.', 'Every time you smell it.', 'Every time someone offers it…', 'It means one thing: Victory'],
+    method: [
+      'When do you tend to smoke?',
+      'Which routines involve a cigarette?',
+      'What have you tried before?',
+      'What would you like to change?',
+    ],
     /*
      * Markup #103 — his rewrite of "Two Ways to Win", which he signed off
      * "Feel free to edit." Typos fixed ("quite day", "realligned", "every
@@ -245,17 +250,17 @@ export const REAL_COPY = {
     ways: [
       {
         title: 'One-Session Quit Day',
-        body: 'We can do it all at once in a single session, around 90 minutes long, and be done with everything. You choose your quit day now. About 60% of clients choose one session.',
+        body: 'Choose a single appointment lasting approximately 90 minutes. We’ll discuss your smoking habits, prepare for your chosen quit day and work through the hypnosis session together. You can ask questions about what to expect and the support available afterward.',
       },
       {
         title: 'Two-Session Package',
-        body: 'We also offer it in two sessions if you would like more time for the challenge. The first session gets you ready, going deep into hypnosis and laying the groundwork. You pick your final quit day during that first session and finish the process on the date you choose. No price change.',
+        body: 'If you would prefer more time to prepare, you can choose two appointments. During the first session, we’ll discuss your goals and select your quit day. The second appointment takes place on the date you choose. Both options are available for the same fee.',
       },
     ],
     backup:
-      'A back-up session and call or text help are always available if you need them. We can do it all one more time if you need to be realigned. This is very rarely used.',
-    walkAway: 'It is time to walk away now.',
-    earned: ['You’ve done the suffering.', 'You earned the victory.', 'I’ll help you claim it.'],
+      'Follow-up support is available by phone or text. Ask me during your discovery call about the backup session, what it includes and when you can use it.',
+    walkAway: 'Speak with me about your smoking habits, your goals and the session options available to you. Your first discovery call is free.',
+    earned: ['These are individual experiences.', 'Results vary from person to person.'],
     readyCta: 'I’m Ready to Quit',
     /** "SMOKING CLIENT REVIEWS" on /quitsmoking, verbatim, unattributed there too. */
     reviews: [
@@ -468,17 +473,15 @@ export const REVIEW_SHOTS = [
  * client's request (2026-10-23). It used to be the #78 tagline below; the
  * tagline now lives only in the footer.
  */
-export const H1_TITLE = 'Your Best Choice for Certified Clinical Hypnotherapy in Pasadena, CA';
-/* Leading space is load-bearing: the two spans join into the element's text
-   content. It collapses visually because the spans are block-level. */
-export const H1_TAIL = ' I’m available online anywhere and locally in person.';
+export const H1_TITLE = 'Certified Clinical Hypnotherapy in South Pasadena, CA';
+export const H1_TAIL = 'I offer hypnotherapy at my South Pasadena office and online.';
 /**
  * Footer tagline, in Jason's words (markup #78): "CHANGE THIS TO THE FOLLOWING
  * SITE WIDE: Certified hypnotherapy, let us know how we can help. I'm available
  * online anywhere and locally in person." The old clause about conditions
  * other practices turn away is deleted everywhere.
  */
-export const TAGLINE = 'Certified hypnotherapy, let us know how we can help.' + H1_TAIL;
+export const TAGLINE = 'Certified hypnotherapy, let us know how we can help. I’m available online anywhere and locally in person.';
 
 /**
  * Footer disclaimer, verbatim from markup #77 — the only sentence of its kind
@@ -503,7 +506,7 @@ export const HOME_ANSWER = [
     only from CREDENTIALS; PRACTITIONER.bio stays third person for /our-team
     and the Person schema. */
 export const HOME_BIO =
-  'I graduated with Honors from the Hypnosis Motivation Institute in 2016 and hold American Hypnosis Association specialist certifications in pain management, smoking cessation, sports performance and ADD-ADHD. Every session is one-to-one and specifically designed for you.';
+  'I’m Jason Meissner, the owner of Pasadena Hypnosis. I graduated with honors from the Hypnosis Motivation Institute in 2016 and completed supervised training in hypnotherapy. When you contact Pasadena Hypnosis, you speak directly with me. I conduct the discovery call and provide your hypnotherapy sessions, either at my South Pasadena office or online.';
 
 export type Service = {
   slug: string;
@@ -624,10 +627,11 @@ export const SERVICES: Service[] = [
     answer:
       'We turn your habit into a trigger for peace, confidence and victory. You trained yourself to crave a cigarette — what if that same craving now brought you directly back to your healthiest, strongest, most powerful self? That’s what Jason Meissner does.',
     detail: {
-      heading: 'Make it the last money you spend on cigarettes',
+      heading: 'How Hypnosis Can Support Your Decision to Quit Smoking',
       paras: [
-        'You thought quitting meant pain… deprivation… willpower. That is what they told you. That’s what you’ve tried before. This isn’t that.',
-        'What if quitting smoking became the most powerful moment of your life? Not a punishment. Not a sacrifice. A new freedom and victory you can feel every day.',
+        'Many people who want to quit smoking have already tried changing their routines, cutting down or stopping altogether. The situations in which you reach for a cigarette can be different from those of someone else.',
+        'In my smoking cessation sessions, we discuss the habits, situations and associations connected with your smoking. I’ll explain how I use hypnosis and what you can expect during your appointment.',
+        'Whether you have tried to quit before or are considering it for the first time, a conversation gives us an opportunity to explore your goals and answer your questions.',
       ],
     },
     quote: {

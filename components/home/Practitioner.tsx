@@ -40,11 +40,11 @@ export const Practitioner = () => (
             </p>
           </Reveal>
           <SplitHeading
-            text={PRACTITIONER.name}
+            text={`${PRACTITIONER.name}, Certified Clinical Hypnotherapist`}
             className="font-heading text-[2.2rem] sm:text-[2.9rem] lg:text-[3.3rem] leading-[1.08] tracking-[-0.018em] text-[#2E2F3D]"
           />
           <Reveal delay={0.12}>
-            <p className="mt-3 text-[15px] font-medium text-[#46699F]">{PRACTITIONER.role}</p>
+            <p className="mt-3 text-[15px] font-medium text-[#46699F]">Owner of Pasadena Hypnosis</p>
           </Reveal>
           {/* The bio reads itself in as it scrolls through view (2026-09-28). */}
           <ScrubText
@@ -88,7 +88,7 @@ export const Practitioner = () => (
               href="/meet-jason"
               className="ph-tap ph-underline mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-[#46699F] transition-colors hover:text-[#2E2F3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#454659] focus-visible:ring-offset-2"
             >
-              Meet Jason: full credentials
+              My Training and Credentials
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
           </Reveal>

@@ -70,7 +70,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!service) return {};
   return pageMeta({
     title: SEO_TITLES[slug] ?? service.name,
-    description: service.answer,
+    description: slug === 'smoking-cessation'
+      ? 'Explore quit smoking hypnosis in South Pasadena or online with Jason Meissner. Compare session options and book a free discovery call.'
+      : service.answer,
     keywords: TARGET_KEYWORDS[slug],
     path: `/services/${slug}`,
   });
@@ -99,6 +101,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
   const { scene, hover } = serviceScene(service.slug);
   const isSmoking = service.slug === 'smoking-cessation';
 
+  const answer = isSmoking
+    ? 'Jason Meissner offers quit smoking hypnosis at his South Pasadena office and online. During a free discovery call, you can discuss your smoking habits, previous attempts to quit and personal goals. Jason will explain how his approach works and help you decide which session option you would like to explore.'
+    : service.answer;
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -113,7 +119,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       {
         '@type': 'Service',
         name: service.name,
-        description: service.answer,
+        description: answer,
         serviceType: service.name,
         category: service.category,
         areaServed: 'South Pasadena, CA',
@@ -149,7 +155,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       */}
       <PageHero
         eyebrow={`${service.category}${service.tag ? ` · ${service.tag}` : ''}`}
-        title={service.name}
+        title={isSmoking ? 'Quit Smoking Hypnosis in South Pasadena' : service.name}
         image={img}
         size="lg"
         scene={scene}
@@ -178,7 +184,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         </a>
       </PageHero>
 
-      <AnswerZoom slug={service.slug} />
+      <AnswerZoom slug={service.slug} answer={answer} />
       <ServiceStory slug={service.slug} />
       <SessionDetail slug={service.slug} />
       {/* Jason's own "what is a session like" explainer, on the page that
@@ -193,9 +199,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       ) : null}
       {isSmoking ? <QuitSmoking /> : <StepsPath />}
       <BookingCalendarBand slug={service.slug} />
-      <OfficeSetting />
+      <OfficeSetting isSmoking={isSmoking} />
       <RelatedRise slug={service.slug} />
-      <FaqEcho scene={scene} hover={hover} />
+      <FaqEcho isSmoking={isSmoking} scene={scene} hover={hover} />
 
       {isSmoking ? (
         <CtaBand

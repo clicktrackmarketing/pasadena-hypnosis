@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '../components/seo';
 import Link from 'next/link';
-import { FAQS } from '../components/content';
+import { NAP } from '../components/content';
 import { ArrowRightIcon } from '../components/Icons';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { Reveal, SplitHeading } from '../components/Motion';
@@ -66,10 +66,29 @@ import { FinalCta } from '../components/home/FinalCta';
 export const metadata: Metadata = pageMeta({
   title: 'Pasadena Hypnosis | Certified Hypnotherapy in South Pasadena, CA',
   description:
-    'Jason Meissner, certified hypnotherapist in South Pasadena, helps with stress, anxiety, depression, smoking, pain, IBS and grief, in person or online.',
+    'Meet Jason Meissner, a certified clinical hypnotherapist in South Pasadena, CA. Explore in-person and online sessions and book a free discovery call.',
   path: '/',
   absoluteTitle: true,
 });
+
+const homeFaqs = [
+  {
+    q: 'How much does hypnotherapy cost in South Pasadena?',
+    a: <>Standard hypnotherapy sessions at Pasadena Hypnosis are $200, whether you attend in person or online. Smoking cessation has a separate fee. Review the <Link className="underline" href="/pricing">session fees</Link> or book a free discovery call to discuss your options.</>,
+  },
+  {
+    q: 'Who provides the hypnotherapy sessions at Pasadena Hypnosis?',
+    a: 'Jason Meissner is the owner and Certified Clinical Hypnotherapist at Pasadena Hypnosis. He graduated with honors from the Hypnosis Motivation Institute in 2016 and personally conducts the discovery calls and hypnotherapy sessions.',
+  },
+  {
+    q: 'What hypnotherapy services does Pasadena Hypnosis offer?',
+    a: <>Jason offers hypnotherapy sessions focused on stress and anxiety, smoking cessation, grief, personal challenges, academic and athletic performance, and other areas listed on the <Link className="underline" href="/services">services page</Link>. You can discuss your individual goals with him during a free discovery call.</>,
+  },
+  {
+    q: 'Where is Pasadena Hypnosis located, and are online appointments available?',
+    a: <>Pasadena Hypnosis is located at {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}. Jason offers appointments at the <Link className="underline" href="/contact">South Pasadena office</Link> and online. For online sessions, you’ll need a quiet, private space where you can participate without interruption.</>,
+  },
+];
 
 export default function HomePage() {
   return (
@@ -92,12 +111,12 @@ export default function HomePage() {
               </p>
             </Reveal>
             <SplitHeading
-              text="Common questions"
+              text="Common Questions About Hypnotherapy"
               className="font-heading text-[2.2rem] sm:text-[2.9rem] lg:text-[3.3rem] leading-[1.08] tracking-[-0.018em] text-[#2E2F3D]"
             />
           </div>
           <Reveal delay={0.1}>
-            <FaqAccordion items={FAQS.slice(0, 4)} autoOpenOnScroll />
+            <FaqAccordion items={homeFaqs} autoOpenOnScroll />
           </Reveal>
           <Reveal delay={0.15}>
             <div className="mt-8 text-center">

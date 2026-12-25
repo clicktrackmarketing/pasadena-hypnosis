@@ -40,8 +40,8 @@ export const ServicesGrid = () => {
         <div className="mb-10 sm:mb-14">
           <SectionHeading
             eyebrow="Service information"
-            /* First person, like the rest of the homepage (review 2026-10-19). */
-            title="How I can help"
+            title="Hypnotherapy Services"
+            lede={<p>I offer hypnotherapy for people exploring support with stress, smoking cessation, personal challenges and performance goals. You can read about each service below or speak with me directly to discuss what you would like to work on.</p>}
             aside={
               <Link
                 href="/services"
@@ -88,10 +88,10 @@ export const ServicesGrid = () => {
                         in a row need a common baseline. */}
                     <div className="flex flex-1 flex-col p-6">
                       <h3 className="mb-2.5 line-clamp-2 min-h-[3.6rem] font-heading text-[1.3rem] leading-snug text-[#2E2F3D]">
-                        {s.name}
+                        {s.slug === 'smoking-cessation' ? 'Quit Smoking Hypnosis' : s.slug === 'stress-and-anxiety' ? 'Hypnotherapy for Stress and Anxiety' : s.name}
                       </h3>
                       <p className="mb-5 line-clamp-4 min-h-[5.9rem] flex-1 text-[14.5px] leading-[1.62] text-[#4B5468]">
-                        {s.summary}
+                        {s.slug === 'smoking-cessation' ? 'Compare one-session and two-session options for people who have decided to quit smoking.' : s.summary}
                       </p>
                       <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#46699F]">
                         Learn more

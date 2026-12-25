@@ -68,6 +68,7 @@ const visibleText = (html) =>
     html
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
       .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<!-- -->/g, '') // React text boundaries add no visible spaces.
       .replace(/<[^>]+>/g, ' '),
   ).replace(/\s+/g, ' ');
 
@@ -124,9 +125,9 @@ const PER_COMMENT = [
   [4, '/', ['Worked alongside ongoing medical care'], ['Together we work to reduce the pain you are experiencing.']],
   [5, '/', ['For IBS and other gut-brain conditions'], ['IBS and fibromyalgia']],
   [6, '/', ['The proven, high-close service'], []], // home Specialties section cut 2026-10-20
-  [7, '/', ['by video statewide'], ['in person or online anywhere']],
+  [7, '/', ['by video statewide'], ['I offer hypnotherapy at my South Pasadena office and online.']],
   [8, '/', ['ranked the way the practice ranks them'], []],
-  [9, '/', ['A proven, high-close service'], ['A method that turns craving into a victory trigger.']],
+  [9, '/', ['A proven, high-close service'], ['Compare one-session and two-session options for people who have decided to quit smoking.']],
   [10, '/', ['post-surgical pain'], ['Chronic and Acute Pain']],
   [11, '/', ['Gut-directed hypnotherapy for IBS'], ['IBS & Fibromyalgia']],
   [12, '/', ['per the Call 2 brief'], ['a place to find your peace again']],
@@ -138,9 +139,9 @@ const PER_COMMENT = [
   [18, '/', ['San Marino / Arcadia gap'], ['Express your excellence and rise to the challenge.']],
   [19, '/', ['Past Life Regression'], []],
   [20, '/', ['Quiet, unclinical, and an hour at a time'], []],
-  [21, '/', ['online by video anywhere in California'], ['Online, wherever you are, or in person at my office in South Pasadena.']],
+  [21, '/', ['online by video anywhere in California'], ['Meet with me at my South Pasadena office or online.']],
   [22, '/', ['$200, in person at 1910'], []],
-  [23, '/', ['six to eight sessions'], ['There is no set number of sessions.']],
+  [23, '/', ['six to eight sessions'], ['The number of sessions depends on your goals and individual circumstances.']],
   [24, '/', ['you will know roughly where you stand'], []],
   [25, '/', ['cases many hypnotherapists decline'], []],
   [26, '/', ['not a licensed medical or mental-health clinician'], []],
@@ -208,18 +209,18 @@ const PER_COMMENT = [
   [89, '/contact', ['conditions other practices turn away'], [T]],
   [90, '/contact', ['complementary'], [D]],
   [91, '/contact', ['Several other practitioners work out of the same building'], []],
-  [92, '/services/smoking-cessation', ['high-close'], ['We turn your habit into a trigger']],
+  [92, '/services/smoking-cessation', ['high-close'], ['Jason Meissner offers quit smoking hypnosis at his South Pasadena office and online.']],
   [93, '/services/smoking-cessation', ['not a licensed medical or mental-health clinician'], []],
-  [94, '/services/smoking-cessation', ['A proven, high-close service'], ['Make it the last money you spend on cigarettes', 'Quitting your way']],
+  [94, '/services/smoking-cessation', ['A proven, high-close service', 'Make it the last money you spend on cigarettes'], ['How Hypnosis Can Support Your Decision to Quit Smoking', 'Quitting your way']],
   [95, '/services/smoking-cessation', ['Your first session'], ['One-Session Quit Day']],
   [96, '/services/smoking-cessation', ['six to eight sessions', 'Relief, session by session'], ['Two-Session Package']],
-  [97, '/services/smoking-cessation', ['Same work, same rate'], ['In person at 1910 Huntington Dr in South Pasadena, or by video anywhere.']],
+  [97, '/services/smoking-cessation', ['Same work, same rate'], ['Appointments are available in person at 1910 Huntington Dr, South Pasadena, CA 91030, or online.']],
   [98, '/services/smoking-cessation', ['diagnosed'], []],
   [99, '/services/stress-and-anxiety', ['disabling-level', 'not everyday nerves'], ['Don’t continue to suffer as a slave to a mind']],
   [100, '/services/stress-and-anxiety', ['What booking this actually involves'], ['Stress and anxiety are a mind lost and overworking itself']],
   [101, '/services/stress-and-anxiety', ['not a licensed medical or mental-health clinician'], []],
   // Round two (2026-10-07).
-  [103, '/services/smoking-cessation', ['Two Ways to Win'], ['Quitting your way', 'About 60% of clients choose one session', 'No price change', 'This is very rarely used']],
+  [103, '/services/smoking-cessation', ['Two Ways to Win', 'About 60% of clients choose one session', 'This is very rarely used'], ['Quitting your way', 'approximately 90 minutes', 'Both options are available for the same fee.', 'Follow-up support is available by phone or text.']],
   [104, '/services/chronic-pain', [], ['comfort you can keep, created by you during the hypnotherapy session.']],
   [105, '/blog', ['html:svc-gut-ibs'], ['html:svc-session-armchairs']],
   [106, '/services/sports-performance', [], ['all that is left is the mental game. We can help you find that flow state excellence on purpose.']],
@@ -228,11 +229,16 @@ const PER_COMMENT = [
   [109, '/', ['html:svc-gut-ibs'], ['html:svc-session-armchairs']],
   [111, '/services', ['Jason Meissner specializes in'], ['students preparing for the BAR exam', 'high school, college and pro athletes']],
   [112, '/contact', [], ['html:maps.google.com/maps?q=1910+Huntington+Dr']],
-  [113, '/', [], ['Your Best Choice for Certified Hypnotherapy in Pasadena, CA']],
+  [113, '/', ['Your Best Choice'], ['Certified Clinical Hypnotherapy in South Pasadena, CA']],
 ];
 
 /* Pre-launch review (Asana, 2026-10-19): [route, gone, present], same rules. */
 const REVIEW = [
+  ['/', ['You have to want to quit for real'], ['Who provides the hypnotherapy sessions at Pasadena Hypnosis?', 'My Training and Credentials']],
+  ['/services/smoking-cessation', ['You have to want to quit for real'], ['Quit Smoking Hypnosis in South Pasadena', 'Can hypnosis help me quit smoking?', 'a particular outcome cannot be guaranteed', 'Smoking cessation pricing']],
+  ['/service-areas/glendale', ['Hypnotherapy in Glendale, CA'], ['Hypnotherapy for Glendale, CA Residents', 'a quiet, private space in Glendale']],
+  ['/service-areas/pasadena', ['Hypnotherapy in Pasadena, CA'], ['Hypnotherapy for Pasadena Residents', 'Visiting Our South Pasadena Hypnotherapy Office']],
+  ['/service-areas/arcadia', ['a quiet, private space in Glendale'], ['Hypnotherapy in Arcadia, CA']],
   ['/', ['Pasadena Hypnosis LLC is a South Pasadena', 'Only the captioned photo', 'Photographs are illustrative', 'Book a Free Discovery Call Book a Free Discovery Call', '5.0 0.0', '13 Google reviews 5.0'], ['I’m Jason Meissner', 'Meet Jason', '$400 quit smoking']],
   ['/services/depression-bipolar-support', [], ['Read Jason’s article']],
   ['/services', [], ['Quit smoking']],

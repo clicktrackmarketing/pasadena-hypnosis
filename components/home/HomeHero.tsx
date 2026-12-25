@@ -121,7 +121,7 @@ export const HomeHero = () => {
                 )}
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#5DBA47]" />
               </span>
-              South Pasadena, CA &middot; in person or online anywhere
+              South Pasadena, CA &middot; In person and online
             </motion.p>
 
             {/* Launch audit 2026-10-20: the H1 held two <p>s (invalid inside a
