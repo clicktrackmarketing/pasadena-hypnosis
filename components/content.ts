@@ -1061,8 +1061,7 @@ export function buildJsonLd() {
 }
 
 /**
- * Published blog posts. Jason writes these himself (markup #88, "I accept the
- * challenge"). The text is his, from the .docx he sent on the Asana task
+ * The original Depression and Hypnotherapy post is Jason’s own text, from the .docx he sent on the Asana task
  * 2026-10-12, word for word except three typos: "dependance" -> "dependence",
  * "never new existed" -> "never knew existed", "a greater understand of" ->
  * "a greater understanding of". Paragraph breaks are his; the last one is
@@ -1070,6 +1069,7 @@ export function buildJsonLd() {
  * day it went live on this site.
  */
 export type Post = {
+  author?: 'practice';
   slug: string;
   title: string;
   description: string;
@@ -1080,6 +1080,17 @@ export type Post = {
 };
 
 export const POSTS: Post[] = [
+  {
+    slug: 'does-hypnosis-work-to-quit-smoking',
+    title: 'Does Hypnosis Work to Quit Smoking?',
+    description: 'Explore the evidence on hypnosis for quitting smoking, make a plan for cravings, and compare two $400 quit-day options in South Pasadena or online.',
+    date: '2026-12-30',
+    author: 'practice',
+    service: 'smoking-cessation',
+    paras: [
+      'Research hasn’t shown that hypnosis helps more people quit smoking than counseling of similar length. If you’re considering hypnosis, start by identifying the cigarette you’d find hardest to give up.',
+    ],
+  },
   {
     slug: 'depression-and-hypnotherapy',
     title: 'Depression and Hypnotherapy',

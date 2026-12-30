@@ -3,7 +3,7 @@
 /* ---------------------------------------------------------------------------
    BLOG — THE PLANNED SUBJECTS (redesigned 2026-09-28).
 
-   PUBLISHED POSTS FIRST (POSTS in content.ts, Jason's own writing): those
+   PUBLISHED POSTS FIRST (POSTS in content.ts): those
    cards say "New" and link to the post. Every other card is still one of the
    page's PLANNED_TOPICS:
    the planned title, the words "Coming soon", and the real service page
@@ -31,9 +31,9 @@ import { PopItem, ScrollRotate, Spotlight } from '../../MotionFx';
 
 export type TopicCard = {
   title: string;
-  /** Set once Jason has written it: the card becomes a link to the post. */
+  /** Set on publication: the card becomes a link to the post. */
   href?: string;
-  /** A published post's opening, in Jason's own words. */
+  /** A published post's opening. */
   excerpt?: string;
   related?: { label: string; href: string };
   img: { src: string; alt: string } | null;
@@ -70,7 +70,7 @@ const Card = ({ t, i, variant }: { t: TopicCard; i: number; variant: 'feature' |
           <div className="absolute inset-0 bg-gradient-to-t from-[#2E2F3D]/60 via-transparent to-transparent" />
           <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/92 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#2E2F3D] backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#5DBA47]" aria-hidden="true" />
-            {t.href ? 'New' : 'Coming soon'}
+            {t.href ? (feature ? 'New' : 'Article') : 'Coming soon'}
           </span>
           <span
             aria-hidden="true"
@@ -132,7 +132,7 @@ export const TopicGrid = ({ topics }: { topics: TopicCard[] }) => {
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 border-b border-[#2E2F3D]/12 pb-7 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
           <SplitHeading
-            text="From Jason, and still to come"
+            text="Articles and upcoming topics"
             className="font-heading text-[2.2rem] sm:text-[2.9rem] lg:text-[3.3rem] leading-[1.08] tracking-[-0.018em] text-[#2E2F3D]"
           />
           <Reveal dir="left" delay={0.15}>

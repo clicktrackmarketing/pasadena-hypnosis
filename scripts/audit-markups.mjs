@@ -205,7 +205,7 @@ const PER_COMMENT = [
   [85, '/faq', ['html:online for clients anywhere in California'], ['html:online for clients anywhere.']],
   [86, '/faq', ['conditions other practices turn away'], [T]],
   [87, '/faq', ['complementary'], [D]],
-  [88, '/blog', [], ['Jason is writing these himself']],
+  [88, '/blog', ['Jason is writing these himself'], ['html:href="/blog/depression-and-hypnotherapy"', 'html:href="/blog/does-hypnosis-work-to-quit-smoking"']],
   [89, '/contact', ['conditions other practices turn away'], [T]],
   [90, '/contact', ['complementary'], [D]],
   [91, '/contact', ['Several other practitioners work out of the same building'], []],
@@ -234,6 +234,8 @@ const PER_COMMENT = [
 
 /* Pre-launch review (Asana, 2026-10-19): [route, gone, present], same rules. */
 const REVIEW = [
+  ['/blog/depression-and-hypnotherapy', [], ['Written by Jason Meissner']],
+  ['/blog/does-hypnosis-work-to-quit-smoking', [], ['Written by Pasadena Hypnosis']],
   ['/', ['You have to want to quit for real'], ['Who provides the hypnotherapy sessions at Pasadena Hypnosis?', 'My Training and Credentials']],
   ['/services/smoking-cessation', ['You have to want to quit for real'], ['Quit Smoking Hypnosis in South Pasadena', 'Can hypnosis help me quit smoking?', 'a particular outcome cannot be guaranteed', 'Smoking cessation pricing']],
   ['/service-areas/glendale', ['Hypnotherapy in Glendale, CA'], ['Hypnotherapy for Glendale, CA Residents', 'a quiet, private space in Glendale']],

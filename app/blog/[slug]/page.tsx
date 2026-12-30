@@ -10,12 +10,7 @@ import { heroPrimaryBtn } from '../../../components/buttons';
 import { CtaBand } from '../../../components/CtaBand';
 import { serviceScene } from '../../../components/pages/services/shapes';
 
-/*
- * A blog post Jason wrote himself. The words are his (see the POSTS note in
- * content.ts); this page adds only the frame: the hero, a byline he is the
- * subject of, the date it went live, and a link to the service page the post
- * belongs beside.
- */
+import { QuitSmokingArticle } from '../QuitSmokingArticle';
 
 type Params = { slug: string };
 
@@ -49,6 +44,10 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   const { scene, hover } = serviceScene(post.service);
   const url = `https://www.pasadenahypnosis.com/blog/${post.slug}`;
 
+  const author = post.author === 'practice'
+    ? { '@type': 'Organization', '@id': ORG_ID, name: 'Pasadena Hypnosis' }
+    : { '@type': 'Person', '@id': PERSON_ID, name: PRACTITIONER.name };
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -67,7 +66,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         datePublished: post.date,
         mainEntityOfPage: url,
         image: `https://www.pasadenahypnosis.com${img.src}`,
-        author: { '@type': 'Person', '@id': PERSON_ID, name: PRACTITIONER.name },
+        author,
         publisher: { '@id': ORG_ID },
       },
     ],
@@ -90,7 +89,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         intro="rise"
         breadcrumb={{ label: 'All insights', href: '/blog' }}
         facts={[
-          { k: 'Written by', v: PRACTITIONER.name },
+          { k: 'Written by', v: author.name },
           { k: 'Published', v: longDate(post.date) },
         ]}
       >
@@ -116,8 +115,9 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               {p}
             </p>
           ))}
+          {post.slug === 'does-hypnosis-work-to-quit-smoking' && <QuitSmokingArticle />}
           <p className="mt-12 border-t border-[#D7DEEA] pt-6 text-[15px] text-[#4B5468]">
-            {PRACTITIONER.name}, Pasadena Hypnosis
+            {post.author === 'practice' ? author.name : `${author.name}, Pasadena Hypnosis`}
           </p>
         </div>
       </article>

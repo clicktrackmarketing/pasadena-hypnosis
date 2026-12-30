@@ -13,49 +13,15 @@ import { TopicTicker } from '../../components/pages/blog/TopicTicker';
 // Target keywords (profile.ts targetKeywords['/blog']): "hypnotherapy blog los angeles".
 export const metadata: Metadata = pageMeta({
   title: 'Insights',
-  description: 'Hypnotherapy insights from Jason Meissner of Pasadena Hypnosis, starting with Depression and Hypnotherapy.',
+  description: 'Explore Pasadena Hypnosis articles on quitting smoking and depression, with practical questions to ask before booking a session.',
   path: '/blog',
 });
 
-/*
- * Call 2 Content & Services Brief §8 (2026-09-10) — real planned topics, not
- * fabricated posts.
- *
- * THIS PAGE STAYS HONESTLY EMPTY, and the redesign did not change that. It
- * would have been trivial to give each card a date, a reading time, an author
- * byline and a two-line excerpt and make the page look finished. Every one of
- * those would be invented: the posts do not exist. So the cards carry the
- * planned title and the words "not written yet", and the page says so at the
- * top. A visibly-forthcoming list is a smaller cost than eight phantom
- * articles a reader clicks and cannot find.
- *
- * The `related` slug on each topic is real — it points at a service page that
- * does exist and does cover the subject, which is the useful thing this page
- * can offer today.
- *
- * MARKUP ROUND ONE (2026-10-01): titles keep the brief's subjects but drop
- * the words the client banned site-wide — "disabling", "gut-directed",
- * HSA — and the removed group programme. Jason, on this page's lede (#88):
- * "I accept the challenge" — he is writing the posts.
- *
- * SECOND REDESIGN 2026-09-28 — motion only, same eight entries:
- *   hero    a particle ribbon; the H1 slides up out of a mask word by word
- *   grid    bento layout, cards focus in from a blur (PopItem), cursor
- *           spotlight, photographs zoom and regain colour on hover
- *   ticker  two scroll-velocity marquees of the same subjects (aria-hidden)
- */
-/* Depression was the first planned subject, and it is the first one Jason
-   wrote (2026-10-12): its planned card is gone and his post leads the grid. */
 const PLANNED_TOPICS: { title: string; slug?: string; related?: { label: string; href: string } }[] = [
   {
     title: 'Living with stress and anxiety: getting your mind in order',
     slug: 'stress-and-anxiety',
     related: { label: 'Stress and Anxiety', href: '/services/stress-and-anxiety' },
-  },
-  {
-    title: 'Does hypnosis really work to quit smoking?',
-    slug: 'smoking-cessation',
-    related: { label: 'Smoking Cessation', href: '/services/smoking-cessation' },
   },
   {
     title: 'Hypnotherapy for IBS and fibromyalgia: working toward relief',
@@ -113,13 +79,12 @@ export default function BlogIndexPage() {
         intro="mask"
         lede={
           <p>
-            Jason is writing these himself. The first one is up, and the subjects still to come are below. In the
-            meantime the service pages answer most of the same questions, and the phone answers the rest.
+            Read about quitting smoking and living with depression. For upcoming topics, explore the related services below.
           </p>
         }
       >
         <Link href="/faq" className={heroPrimaryBtn}>
-          Read the FAQ instead
+          Read the FAQ
           <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
         <a href={NAP.phoneHref} className={heroGhostBtn}>
