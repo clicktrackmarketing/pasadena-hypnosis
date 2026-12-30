@@ -1081,6 +1081,17 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: 'how-much-does-hypnotherapy-cost',
+    title: 'How Much Does Hypnotherapy Cost in Pasadena?',
+    description: 'A 60-minute hypnotherapy session in South Pasadena or online costs $200. Compare fees, plan for multiple visits and see what the $400 smoking program covers.',
+    date: '2026-12-30',
+    author: 'practice',
+    service: 'hypnotherapy-sessions',
+    paras: [
+      'At Pasadena Hypnosis, a 60-minute session costs $200 in South Pasadena or online. The discovery call is free. Smoking cessation has its own fee of $400, whether you choose one appointment or two.',
+    ],
+  },
+  {
     slug: 'does-hypnosis-work-to-quit-smoking',
     title: 'Does Hypnosis Work to Quit Smoking?',
     description: 'Explore the evidence on hypnosis for quitting smoking, make a plan for cravings, and compare two $400 quit-day options in South Pasadena or online.',

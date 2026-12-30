@@ -10,6 +10,7 @@ import { heroPrimaryBtn } from '../../../components/buttons';
 import { CtaBand } from '../../../components/CtaBand';
 import { serviceScene } from '../../../components/pages/services/shapes';
 
+import { PricingArticle } from '../PricingArticle';
 import { QuitSmokingArticle } from '../QuitSmokingArticle';
 
 type Params = { slug: string };
@@ -115,6 +116,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               {p}
             </p>
           ))}
+          {post.slug === 'how-much-does-hypnotherapy-cost' && <PricingArticle />}
           {post.slug === 'does-hypnosis-work-to-quit-smoking' && <QuitSmokingArticle />}
           <p className="mt-12 border-t border-[#D7DEEA] pt-6 text-[15px] text-[#4B5468]">
             {post.author === 'practice' ? author.name : `${author.name}, Pasadena Hypnosis`}

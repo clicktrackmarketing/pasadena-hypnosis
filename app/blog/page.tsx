@@ -13,7 +13,7 @@ import { TopicTicker } from '../../components/pages/blog/TopicTicker';
 // Target keywords (profile.ts targetKeywords['/blog']): "hypnotherapy blog los angeles".
 export const metadata: Metadata = pageMeta({
   title: 'Insights',
-  description: 'Explore Pasadena Hypnosis articles on quitting smoking and depression, with practical questions to ask before booking a session.',
+  description: 'Explore Pasadena Hypnosis articles on session costs, quitting smoking and depression, with practical questions to ask before booking a session.',
   path: '/blog',
 });
 
@@ -37,11 +37,6 @@ const PLANNED_TOPICS: { title: string; slug?: string; related?: { label: string;
     title: 'Grief after loss: when it doesn’t get better on its own',
     slug: 'grief-and-loss',
     related: { label: 'Grief & Loss', href: '/services/grief-and-loss' },
-  },
-  {
-    title: 'How much does hypnotherapy cost?',
-    slug: 'discovery-call',
-    related: { label: 'Pricing', href: '/pricing' },
   },
   {
     title: 'What makes clinical hypnotherapy different from stage hypnosis',
@@ -79,7 +74,7 @@ export default function BlogIndexPage() {
         intro="mask"
         lede={
           <p>
-            Read about quitting smoking and living with depression. For upcoming topics, explore the related services below.
+            Compare session costs, explore quit-smoking options and read about living with depression. For upcoming topics, explore the related services below.
           </p>
         }
       >
