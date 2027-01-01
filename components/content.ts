@@ -1081,6 +1081,17 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: 'how-to-choose-a-hypnotherapist-los-angeles-pasadena',
+    title: 'How to Choose a Hypnotherapist in Los Angeles and Pasadena',
+    description: 'Choosing a hypnotherapist in Los Angeles or Pasadena? Learn how to check credentials, compare session fees and ask six questions on your first call.',
+    date: '2027-01-01',
+    author: 'practice',
+    service: 'discovery-call',
+    paras: [
+      'To choose a hypnotherapist in Los Angeles or Pasadena, check their training, ask how they’d work with your specific goal and find out what you’ll pay before you book.',
+    ],
+  },
+  {
     slug: 'how-much-does-hypnotherapy-cost',
     title: 'How Much Does Hypnotherapy Cost in Pasadena?',
     description: 'A 60-minute hypnotherapy session in South Pasadena or online costs $200. Compare fees, plan for multiple visits and see what the $400 smoking program covers.',

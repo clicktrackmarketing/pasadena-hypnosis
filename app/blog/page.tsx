@@ -13,7 +13,7 @@ import { TopicTicker } from '../../components/pages/blog/TopicTicker';
 // Target keywords (profile.ts targetKeywords['/blog']): "hypnotherapy blog los angeles".
 export const metadata: Metadata = pageMeta({
   title: 'Insights',
-  description: 'Explore Pasadena Hypnosis articles on session costs, quitting smoking and depression, with practical questions to ask before booking a session.',
+  description: 'Learn how to choose a hypnotherapist, compare session costs and explore articles on quitting smoking and depression from Pasadena Hypnosis.',
   path: '/blog',
 });
 
@@ -74,7 +74,7 @@ export default function BlogIndexPage() {
         intro="mask"
         lede={
           <p>
-            Compare session costs, explore quit-smoking options and read about living with depression. For upcoming topics, explore the related services below.
+            Find questions to ask a hypnotherapist, compare session costs and read about quitting smoking and living with depression. For upcoming topics, explore the related services below.
           </p>
         }
       >
